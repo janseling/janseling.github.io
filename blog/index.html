@@ -1,103 +1,70 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="zh-CN">
-  <head> <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>小柴の部落格</title>
-    <!-- 新 Bootstrap 核心 CSS 文件 -->
-    <link rel="stylesheet" href="http://cdn.bootcss.com/bootstrap/3.3.0/css/bootstrap.min.css">
-    <!-- 可选的Bootstrap主题文件（一般不用引入） -->
-    <link rel="stylesheet" href="http://cdn.bootcss.com/bootstrap/3.3.0/css/bootstrap-theme.min.css">
-    <link rel="stylesheet" href="/css/mloading.css">
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/blog/css/style.css">
-    <link rel="stylesheet" href="/blog/css/index.css">
-    <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-    <script>
-      (adsbygoogle = window.adsbygoogle || []).push({
-        google_ad_client: "ca-pub-7918492677519159",
-        enable_page_level_ads: true
-      });
-    </script>
-  </head>
-  <body>
-    <div id="header"></div>
-    <div class="container text-center">
-      <div class="blog-list"></div>
-    </div>
-    <div id="footer"></div>
-    <script src="/js/jquery.min.js"></script>
-    <!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
-    <script src="http://cdn.bootcss.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
-    <script src="/js/mloader.js"></script>
-    <script src="/js/template.js"></script>
-    <script src="/js/common.js"></script>
-    <script src="/js/axios.min.js"></script>
-    <script>
-    function queryBlogs () {
-      axios.request({
-        url: 'http://api.im-max.com/weapp/blog/list',
-        params: {
-          category: getQueryParam('category')
-        }
-      })
-        .then(res => res.data.data)
-        .then(blogs => displayBlogs(blogs))
-    }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小柴の部落格 · BLOG.SYS</title>
+<meta name="description" content="小柴 Max 的 8-bit 像素风博客：工程笔记与随笔。">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/2hAAAAWklEQVR4nKXSMQHAIBDAsHf7D2RZdrcYY2KSiZ6ZjCXSh/oQdqqrC9gZO1swMTCzBDMLM7MrzhYsLCwsLCwsLNosIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiL/AEt9ATfdOZ3wAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0821; --fg:#fff8e7; --ai:#7b2cbf; --ok:#00e436; --warn:#ff004d;
+  --f-big:"Press Start 2P","VT323",monospace;
+  --f-crt:"VT323","Noto Sans SC",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-crt);font-size:20px;line-height:1.6;min-height:100vh;position:relative;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:0 20px 80px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-big);
+  font-size:10px;letter-spacing:.08em;color:var(--ok);padding:18px 4px;text-shadow:0 2px 0 var(--warn)}
+.bar a{color:var(--fg);text-decoration:none}
+.bar a:hover{color:var(--warn)}
+.sec{margin:56px 0 26px;display:flex;align-items:center;gap:14px}
+.sec h2{font-family:var(--f-big);font-size:clamp(10px,1.8vw,13px);letter-spacing:.08em;color:var(--fg)}
+.sec::after{content:"";flex:1;height:4px;background:repeating-linear-gradient(90deg,var(--ai) 0 8px,transparent 8px 14px)}
+.item{background:#150a2e;position:relative;display:block;text-decoration:none;color:inherit;
+  padding:22px 22px 18px;margin-bottom:16px;
+  box-shadow:0 -3px 0 0 var(--fg),0 3px 0 0 var(--fg),-3px 0 0 0 var(--fg),3px 0 0 0 var(--fg)}
+.item:hover{background:#1c0f3c}
+.item .meta{font-family:var(--f-big);font-size:9px;color:var(--ok);letter-spacing:.08em;margin-bottom:12px}
+.item h3{font-family:var(--f-big);font-size:clamp(11px,1.9vw,14px);line-height:1.8;margin-bottom:12px}
+.item p{font-size:22px;color:#cfc0f7}
+.item:hover h3{color:var(--warn)}
+.foot{margin-top:64px;font-size:20px;color:#8f7fc0;text-align:center}
+.foot a{color:var(--ok);text-decoration:none}
+.foot a:hover{color:var(--warn)}
+.article h1{font-family:var(--f-big);font-size:clamp(13px,2.4vw,18px);line-height:1.9;margin:38px 0 16px}
+.article .meta{font-family:var(--f-big);font-size:9px;color:var(--ok);letter-spacing:.1em;margin-bottom:30px}
+.article p{font-size:23px;color:#e6dcff;margin-bottom:18px}
+.article h2{font-family:var(--f-big);font-size:12px;margin:34px 0 14px;color:var(--fg)}
+.article code{font-family:var(--f-crt);background:#1c0f3c;padding:1px 6px;color:var(--ok)}
+@media (max-width:600px){.item{padding:18px 16px 14px}.item p{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
 
-    function queryAllCategories () {
-      queryBlogTagsByType(1).then(function (cates) {
-        cates.forEach(function (cate) {
-          var category = getQueryParam('category');
-          if (!category) {
-            $('.cate-list li:first-child').addClass('active');
-          }
-          $('.cate-list').append('<li class="'+(cate.get('tagName') == category ? 'active' : '')+'"><div><a class="clearfix" href="/blog?category='+cate.get('tagName')+'">'+cate.get('tagName')+' ('+cate.get('totalBlog')+')<i></i></a></div></li>');
-        });
-      });
-    }
+  <div class="bar">
+    <a href="/">◀ MAX.SYS</a>
+    <span>BLOG.SYS · READY</span>
+  </div>
 
-    function queryAllSeries () {
-      queryBlogTagsByType(2).then(function () {
-      });
-    }
+  <div class="sec"><h2>▸ POSTS · 文章</h2></div>
 
-    function queryBlogTagsByType (type) {
-      /**
-      return axios.request({
-        url: 'http://api.im-max.com/weapp/blog/list',
-        params: {
-          tagType: type
-        }
-      })
-      **/
-      var query = new AV.Query('BlogTag');
-      query.greaterThan('totalBlog', 0);
-      query.equalTo('tagType', type);
-      return query.find();
-    }
+  <a class="item" href="/blog/posts/hello.html">
+    <div class="meta">2026-12-13 · 随笔</div>
+    <h3>关于本博客</h3>
+    <p>这个角落刚被 8-bit 引擎重建：去掉旧后端，改成静态文章页。写下为什么重写、之后会写什么，以及这个像素风格是怎么炼成的。</p>
+  </a>
 
-    function displayBlogs (blogs) {
-      MLoader.hideLoading($('.blog-list'));
-      blogs.forEach(function (blog) {
-        var item = '<a class="text-center" href="./article.html?id='+blog.id+'">';
-          item += '<div class="wrap col-lg-3 col-md-3 col-xs-4">';
-            item += '<div class="item">';
-              item += '<div><img src="'+(blog.pic || '/img/avatar.png')+'"/></div>';
-              item += '<p>'+blog.title+'</p>';
-            item += '</div>';
-          item += '</div>';
-        item += '</a>';
-        $('.blog-list').append(item);
-      });
-    }
-
-    MLoader.showLoading($('.blog-list'));
-    setTimeout(function () {
-      queryBlogs();
-    }, 1000);
-    // queryAllCategories();
-    // queryAllSeries();
-    </script>
-  </body>
+  <div class="foot">
+    <a href="/">◀ 回到 MAX.SYS 主页</a>
+  </div>
+</div>
+</body>
 </html>
