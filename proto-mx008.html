@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MX-008 原型选型 · PROTO.SYS</title>
+<meta name="description" content="MX-008 AdSense 合规改版原型 demo：首页布局选型 ×3 + 合规页模板。仅选型用，非正式页面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0821;--fg:#fff8e7;--ai:#7b2cbf;--ok:#00e436;--warn:#ff004d;
+  --f-big:"Press Start 2P","VT323",monospace;--f-crt:"VT323","Noto Sans SC",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-crt);font-size:20px;line-height:1.6;overflow-x:hidden;position:relative;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px)}
+.wrap{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:0 20px}
+.bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-big);font-size:10px;letter-spacing:.08em;color:var(--ok);padding:18px 4px;text-shadow:0 2px 0 var(--warn)}
+.bar a{color:var(--fg);text-decoration:none}
+.bar a:hover{color:var(--warn)}
+.badge{color:var(--warn);text-shadow:0 2px 0 var(--ai)}
+.note{background:#150a2e;padding:14px 16px;font-size:20px;color:#cfc0f7;margin:10px 0 26px;box-shadow:0 -3px 0 0 var(--ai),0 3px 0 0 var(--ai),-3px 0 0 0 var(--ai),3px 0 0 0 var(--ai)}
+.note b{color:var(--ok)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.tab{font-family:var(--f-big);font-size:9px;letter-spacing:.06em;color:var(--fg);background:#150a2e;border:0;cursor:pointer;padding:12px 14px;min-height:44px;box-shadow:0 -3px 0 0 var(--fg),0 3px 0 0 var(--fg),-3px 0 0 0 var(--fg),3px 0 0 0 var(--fg)}
+.tab:hover{color:var(--ok)}
+.tab.active{background:var(--ok);color:var(--bg);box-shadow:0 -3px 0 0 var(--warn),0 3px 0 0 var(--warn),-3px 0 0 0 var(--warn),3px 0 0 0 var(--warn)}
+.variant{display:none;margin:18px 0 0}
+.variant.active{display:block}
+.vnote{font-size:19px;color:#8a7bb0;margin:14px 0 22px}
+.vnote b{color:var(--warn)}
+.nav{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;font-family:var(--f-big);font-size:9px;letter-spacing:.08em;padding:13px 6px;background:#150a2e;box-shadow:0 -3px 0 0 var(--fg),0 3px 0 0 var(--fg),-3px 0 0 0 var(--fg),3px 0 0 0 var(--fg)}
+.nav a{color:var(--ok);text-decoration:none;text-shadow:2px 2px 0 var(--ai)}
+.nav a:hover{color:var(--warn)}
+.hero{padding:60px 24px 44px;text-align:center}
+.hero .kicker{font-family:var(--f-big);font-size:10px;color:var(--ok);text-shadow:3px 3px 0 var(--ai);margin-bottom:22px}
+.hero h1{font-family:var(--f-big);font-size:clamp(18px,4vw,34px);line-height:1.7;color:var(--fg);text-shadow:4px 4px 0 var(--ai),8px 8px 0 rgba(0,0,0,.5)}
+.hero h1 .hi{color:var(--ok);text-shadow:4px 4px 0 var(--warn)}
+.sec{margin:64px 0 28px;display:flex;align-items:center;gap:14px}
+.sec h2{font-family:var(--f-big);font-size:clamp(10px,1.7vw,15px);color:var(--ok);text-shadow:2px 2px 0 var(--ai)}
+.sec .rule{flex:1;height:4px;background:repeating-linear-gradient(90deg,var(--fg) 0 8px,transparent 8px 16px);opacity:.35}
+.grid{display:grid;gap:22px}
+@media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}}
+.item{background:#150a2e;position:relative;display:block;text-decoration:none;color:inherit;box-shadow:0 -4px 0 0 var(--fg),0 4px 0 0 var(--fg),-4px 0 0 0 var(--fg),4px 0 0 0 var(--fg);padding:20px 20px 18px;transition:transform .12s steps(2)}
+.item:hover{transform:translate(-2px,-2px);box-shadow:0 -4px 0 0 var(--ok),0 4px 0 0 var(--ok),-4px 0 0 0 var(--ok),4px 0 0 0 var(--ok)}
+.item .lv{font-family:var(--f-big);font-size:9px;color:var(--fg);float:right;text-shadow:2px 2px 0 var(--ai)}
+.item h3{font-family:var(--f-big);font-size:clamp(11px,1.9vw,14px);margin-bottom:12px;color:var(--fg);text-shadow:2px 2px 0 var(--warn)}
+.item h3 .tag{font-family:var(--f-crt);font-size:19px;color:var(--ok);margin-left:10px}
+.item h3 .tag::before{content:"LV."}
+.item p{font-family:var(--f-crt);font-size:22px;color:#cfc0f7;margin-bottom:14px}
+.hp{display:flex;gap:3px;margin-bottom:14px}
+.hp span{width:14px;height:14px;background:var(--ok);box-shadow:0 0 0 2px var(--bg),0 0 0 4px #3a1d52}
+.hp span.off{background:#3a1d52}
+.item .url{font-family:var(--f-crt);font-size:20px;color:var(--ok)}
+.item .url::after{content:" »"}
+.item:hover .url{color:var(--warn)}
+.xp{margin-bottom:20px}
+.xp .l{display:flex;justify-content:space-between;font-family:var(--f-crt);font-size:21px;color:#cfc0f7;margin-bottom:6px}
+.xp .l .v{color:var(--ok)}
+.xp .bar{height:16px;background:#22103e;box-shadow:0 0 0 2px var(--fg)}
+.xp .fill{height:16px;background:repeating-linear-gradient(90deg,var(--ok) 0 8px,var(--bg) 8px 12px);box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 4px var(--ok)}
+.contact{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-bottom:8px}
+.cbtn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;font-family:var(--f-crt);font-size:21px;color:var(--fg);text-decoration:none;background:#150a2e;box-shadow:0 -4px 0 0 var(--fg),0 4px 0 0 var(--fg),-4px 0 0 0 var(--fg),4px 0 0 0 var(--fg)}
+.cbtn:hover{box-shadow:0 -4px 0 0 var(--ok),0 4px 0 0 var(--ok),-4px 0 0 0 var(--ok),4px 0 0 0 var(--ok);color:var(--ok)}
+.cbtn .k{font-family:var(--f-big);font-size:9px;color:var(--warn)}
+.cbtn.wx{cursor:default}
+.hint{margin-top:16px;text-align:center;font-family:var(--f-crt);font-size:19px;color:#8a7bb0}
+.pfoot{margin:64px 0 48px;padding:22px 4px;text-align:center;font-family:var(--f-crt);font-size:20px;color:#8a7bb0}
+.pfoot a{color:var(--ok);text-decoration:none}
+.pfoot a:hover{color:var(--warn)}
+.news{display:block;text-decoration:none;color:inherit;background:#150a2e;padding:16px 18px 13px;margin-bottom:14px;box-shadow:0 -3px 0 0 var(--fg),0 3px 0 0 var(--fg),-3px 0 0 0 var(--fg),3px 0 0 0 var(--fg)}
+.news:hover{background:#1c0f3c}
+.news .meta{font-family:var(--f-big);font-size:9px;color:var(--ok);letter-spacing:.08em;margin-bottom:8px}
+.news h4{font-family:var(--f-big);font-size:clamp(10px,1.8vw,13px);line-height:1.8;margin-bottom:8px}
+.news p{font-size:21px;color:#cfc0f7}
+.news:hover h4{color:var(--warn)}
+.ph{border:3px dashed #3a1d52;padding:16px 18px;margin-bottom:14px;color:#8a7bb0;font-size:20px;text-align:center}
+.vgrid{display:grid;gap:26px}
+@media(min-width:760px){.vgrid{grid-template-columns:1.15fr 1fr}}
+.colhead{font-family:var(--f-big);font-size:10px;color:var(--ok);text-shadow:2px 2px 0 var(--ai);margin:22px 0 14px}
+.colhead:first-child{margin-top:0}
+.doc{background:#150a2e;padding:26px 24px;box-shadow:0 -4px 0 0 var(--fg),0 4px 0 0 var(--fg),-4px 0 0 0 var(--fg),4px 0 0 0 var(--fg);margin-bottom:26px}
+.doc h3{font-family:var(--f-big);font-size:clamp(12px,2vw,16px);color:var(--fg);text-shadow:2px 2px 0 var(--warn);margin-bottom:8px}
+.doc .meta{font-family:var(--f-big);font-size:9px;color:var(--ok);letter-spacing:.1em;margin-bottom:22px}
+.doc h4{font-family:var(--f-big);font-size:11px;color:var(--ok);margin:24px 0 10px}
+.doc p{font-size:22px;color:#e6dcff;margin-bottom:14px}
+.doc a{color:var(--ok)}
+@media(max-width:520px){
+  body{font-size:18px}
+  .grid.two{grid-template-columns:1fr}
+  .vgrid{grid-template-columns:1fr}
+  .contact{flex-direction:column;align-items:stretch}
+  .hero{padding:44px 16px 36px}
+  .hero h1{font-size:17px;overflow-wrap:anywhere;line-height:1.9}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a href="/">◀ MAX.SYS</a>
+    <span class="badge">PROTO · MX-008 · 仅选型</span>
+  </div>
+  <div class="note">本页是 <b>MX-008（AdSense 合规改版）</b>的选型原型：同一份真实内容 × <b>3 种首页布局</b> + <b>1 套合规页模板</b>。仅用于拍板视觉/交互/信息布局，不影响正式站任何页面。<b>本页 Tab 切换与锚点跳转为 demo 专用交互；生产落地为独立静态页。</b></div>
+  <div class="tabs">
+    <button class="tab active" data-v="va">A · 基线＋导航</button>
+    <button class="tab" data-v="vb">B · 资讯前置</button>
+    <button class="tab" data-v="vc">C · 双栏门户</button>
+    <button class="tab" data-v="vd">合规页模板</button>
+  </div>
+</div>
+<div class="wrap">
+<!-- ============ A · 基线＋导航 ============ -->
+<section class="variant active" id="va">
+  <div class="vnote"><b>改动最小</b>：现行首页区块原序保留（hero→ITEMS→BLOG→OSS→SKILLS→CONTACT），仅新增 ①顶部锚点导航 ②footer 合规链接列。<b>取舍：零重排风险、回归面最小</b>；资讯入口仍位于 ITEMS 之后的 BLOG 区块。</div>
+  <nav class="nav"><a href="#va-items">ITEMS</a><a href="#va-blog">BLOG</a><a href="#va-oss">OSS</a><a href="#va-skills">SKILLS</a><a href="#" data-doc>ABOUT</a></nav>
+  <div class="hero">
+    <div class="kicker">▚ PRESS START — 小柴 · Max ▚</div>
+    <h1>小柴 <span class="hi">MAX</span><br>BUILDS THINGS</h1>
+  </div>
+  <div class="sec" id="va-items"><h2>▸ ITEMS · 已上线</h2><div class="rule"></div></div>
+  <div class="grid two">
+    <a class="item" href="https://ainews.im-max.com/" target="_blank" rel="noopener">
+      <span class="lv">LV.05</span>
+      <h3>AI 情报日报 <span class="tag">5</span></h3>
+      <p>每日自动采集全球 AI 资讯。抓取→判读→发布，无人值守。</p>
+      <div class="hp"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="off"></span><span class="off"></span></div>
+      <div class="url">ainews.im-max.com</div>
+    </a>
+    <a class="item" href="https://knockin.work/" target="_blank" rel="noopener">
+      <span class="lv">LV.03</span>
+      <h3>Knockin <span class="tag">3</span></h3>
+      <p>AI 简历优化 + 模拟面试平台。30 秒出评分，按岗位改写。</p>
+      <div class="hp"><span></span><span></span><span></span><span></span><span></span><span></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>
+      <div class="url">knockin.work</div>
+    </a>
+    <a class="item" href="https://voxelize.im-max.com/" target="_blank" rel="noopener">
+      <span class="lv">LV.01</span>
+      <h3>缝合怪工坊 <span class="tag">1</span></h3>
+      <p>四个画板 · 一个缝合指数 · 一只体素怪物。画得越不准，AI 缝得越认真。</p>
+      <div class="hp"><span></span><span></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>
+      <div class="url">voxelize.im-max.com</div>
+    </a>
+    <a class="item" href="https://skill-attest.im-max.com/" target="_blank" rel="noopener">
+      <span class="lv">LV.02</span>
+      <h3>Skill Attest <span class="tag">2</span></h3>
+      <p>先看证据，再执行技能。AI Agent 技能取证路由 + Admission/Outcome 双回执证据层：技能始终在本机执行，服务端只做检索与门禁。</p>
+      <div class="hp"><span></span><span></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>
+      <div class="url">skill-attest.im-max.com</div>
+    </a>
+  </div>
+  <div class="sec" id="va-blog"><h2>▸ BLOG · 文章</h2><div class="rule"></div></div>
+  <div class="grid two">
+    <a class="item" href="/blog/">
+      <span class="lv">LV.02</span>
+      <h3>小柴の部落格 <span class="tag">2</span></h3>
+      <p>工程笔记与随笔。静态生成的 8-bit 小屋，没有后端，只有文章。</p>
+      <div class="hp"><span></span><span></span><span></span><span></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>
+      <div class="url">im-max.com/blog</div>
+    </a>
+  </div>
+  <div class="sec" id="va-oss"><h2>▸ OPEN SOURCE · 开源</h2><div class="rule"></div></div>
+  <div class="grid two">
+    <a class="item oss" href="https://github.com/janseling/error-log-analyzer" target="_blank" rel="noopener">
+      <h3>错误日志分析 Skill</h3>
+      <p>AI 驱动的错误日志分析 Skill，解释报错根因并给修复建议。</p>
+      <div class="url">github.com/janseling/error-log-analyzer</div>
+    </a>
+    <a class="item oss" href="https://github.com/janseling/matchina" target="_blank" rel="noopener">
+      <h3>Matchina</h3>
+      <p>中国企业中英文名称对齐匹配库，图结构数据模型，离线可用。</p>
+      <div class="url">github.com/janseling/matchina</div>
+    </a>
+  </div>
+  <div class="sec" id="va-skills"><h2>▸ SKILLS · 经验条</h2><div class="rule"></div></div>
+  <div class="xp"><div class="l"><span>TypeScript</span><span class="v">L9</span></div><div class="bar"><div class="fill" style="width:88%"></div></div></div>
+  <div class="xp"><div class="l"><span>Node.js</span><span class="v">L9</span></div><div class="bar"><div class="fill" style="width:86%"></div></div></div>
+  <div class="xp"><div class="l"><span>Next.js</span><span class="v">L7</span></div><div class="bar"><div class="fill" style="width:70%"></div></div></div>
+  <div class="xp"><div class="l"><span>Python</span><span class="v">L8</span></div><div class="bar"><div class="fill" style="width:80%"></div></div></div>
+  <div class="xp"><div class="l"><span>LLM / Ollama</span><span class="v">L7</span></div><div class="bar"><div class="fill" style="width:72%"></div></div></div>
+  <div class="xp"><div class="l"><span>Docker</span><span class="v">L6</span></div><div class="bar"><div class="fill" style="width:60%"></div></div></div>
+  <div class="sec"><h2>▸ CONTACT · 1P 通道</h2><div class="rule"></div></div>
+  <div class="contact">
+    <a class="cbtn" href="https://github.com/janseling" target="_blank" rel="noopener"><span class="k">GITHUB</span> janseling</a>
+    <a class="cbtn" href="mailto:janseling@gmail.com"><span class="k">MAIL</span> janseling@gmail.com</a>
+    <span class="cbtn wx" title="微信号 MaxJane"><span class="k">WECHAT</span> MaxJane</span>
+  </div>
+  <p class="hint">▶ 微信添加请备注来意 · 邮箱同 GitHub 提交邮箱</p>
+  <footer class="pfoot">
+    <a href="#" data-doc>隐私政策</a> · <a href="#" data-doc>服务条款</a> · <a href="#" data-doc>关于</a>
+    <br><br>GITHUB · <a href="https://github.com/janseling" target="_blank" rel="noopener">janseling</a>
+    <br><br>© 2026 小柴 MAX · POWERED BY 8-BIT
+  </footer>
+</section>
+<!-- ============ B · 资讯前置 ============ -->
+<section class="variant" id="vb">
+  <div class="vnote"><b>资讯前置</b>：导航下新增「最新文章」流并提到项目卡之前——AdSense 审核强调内容可见性，打开首页即见文章流；项目卡下移一屏。<b>取舍：重排区块顺序</b>，项目曝光位后移。</div>
+  <nav class="nav"><a href="#vb-news">NEWS</a><a href="#vb-items">ITEMS</a><a href="#vb-oss">OSS</a><a href="#vb-skills">SKILLS</a><a href="#" data-doc>ABOUT</a></nav>
+  <div class="hero">
+    <div class="kicker">▚ PRESS START — 小柴 · Max ▚</div>
+    <h1>小柴 <span class="hi">MAX</span><br>BUILDS THINGS</h1>
+  </div>
+  <div class="sec" id="vb-news"><h2>▸ NEWS · 最新文章</h2><div class="rule"></div></div>
+  <a class="news" href="/blog/posts/hello.html">
+    <div class="meta">2026-12-13 · 随笔</div>
+    <h4>关于本博客</h4>
+    <p>这个角落刚被 8-bit 引擎重建：去掉旧后端，改成静态文章页。写下为什么重写、之后会写什么，以及这个像素风格是怎么炼成的。</p>
+  </a>
+  <div class="ph">▸ 下一篇文章占位 · Max 发文后自动进入此列表</div>
+  <div class="ph">▸ 下一篇文章占位 · Max 发文后自动进入此列表</div>
+  <div class="sec" id="vb-items"><h2>▸ ITEMS · 已上线</h2><div class="rule"></div></div>
+  <div class="grid two">
+    <a class="item" href="https://ainews.im-max.com/" target="_blank" rel="noopener">
+      <span class="lv">LV.05</span>
+      <h3>AI 情报日报 <span class="tag">5</span></h3>
+      <p>每日自动采集全球 AI 资讯。抓取→判读→发布，无人值守。</p>
+      <div class="hp"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="off"></span><span class="off"></span></div>
+      <div class="url">ainews.im-max.com</div>
+    </a>
+    <a class="item" href="https://knockin.work/" target="_blank" rel="noopener">
+      <span class="lv">LV.03</span>
+      <h3>Knockin <span class="tag">3</span></h3>
+      <p>AI 简历优化 + 模拟面试平台。30 秒出评分，按岗位改写。</p>
+      <div class="hp"><span></span><span></span><span></span><span></span><span></span><span></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>
+      <div class="url">knockin.work</div>
+    </a>
+    <a class="item" href="https://voxelize.im-max.com/" target="_blank" rel="noopener">
+      <span class="lv">LV.01</span>
+      <h3>缝合怪工坊 <span class="tag">1</span></h3>
+      <p>四个画板 · 一个缝合指数 · 一只体素怪物。画得越不准，AI 缝得越认真。</p>
+      <div class="hp"><span></span><span></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>
+      <div class="url">voxelize.im-max.com</div>
+    </a>
+    <a class="item" href="https://skill-attest.im-max.com/" target="_blank" rel="noopener">
+      <span class="lv">LV.02</span>
+      <h3>Skill Attest <span class="tag">2</span></h3>
+      <p>先看证据，再执行技能。AI Agent 技能取证路由 + Admission/Outcome 双回执证据层：技能始终在本机执行，服务端只做检索与门禁。</p>
+      <div class="hp"><span></span><span></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>
+      <div class="url">skill-attest.im-max.com</div>
+    </a>
+  </div>
+  <div class="sec" id="vb-oss"><h2>▸ OPEN SOURCE · 开源</h2><div class="rule"></div></div>
+  <div class="grid two">
+    <a class="item oss" href="https://github.com/janseling/error-log-analyzer" target="_blank" rel="noopener">
+      <h3>错误日志分析 Skill</h3>
+      <p>AI 驱动的错误日志分析 Skill，解释报错根因并给修复建议。</p>
+      <div class="url">github.com/janseling/error-log-analyzer</div>
+    </a>
+    <a class="item oss" href="https://github.com/janseling/matchina" target="_blank" rel="noopener">
+      <h3>Matchina</h3>
+      <p>中国企业中英文名称对齐匹配库，图结构数据模型，离线可用。</p>
+      <div class="url">github.com/janseling/matchina</div>
+    </a>
+  </div>
+  <div class="sec" id="vb-skills"><h2>▸ SKILLS · 经验条</h2><div class="rule"></div></div>
+  <div class="xp"><div class="l"><span>TypeScript</span><span class="v">L9</span></div><div class="bar"><div class="fill" style="width:88%"></div></div></div>
+  <div class="xp"><div class="l"><span>Node.js</span><span class="v">L9</span></div><div class="bar"><div class="fill" style="width:86%"></div></div></div>
+  <div class="xp"><div class="l"><span>Next.js</span><span class="v">L7</span></div><div class="bar"><div class="fill" style="width:70%"></div></div></div>
+  <div class="xp"><div class="l"><span>Python</span><span class="v">L8</span></div><div class="bar"><div class="fill" style="width:80%"></div></div></div>
+  <div class="xp"><div class="l"><span>LLM / Ollama</span><span class="v">L7</span></div><div class="bar"><div class="fill" style="width:72%"></div></div></div>
+  <div class="xp"><div class="l"><span>Docker</span><span class="v">L6</span></div><div class="bar"><div class="fill" style="width:60%"></div></div></div>
+  <div class="sec"><h2>▸ CONTACT · 1P 通道</h2><div class="rule"></div></div>
+  <div class="contact">
+    <a class="cbtn" href="https://github.com/janseling" target="_blank" rel="noopener"><span class="k">GITHUB</span> janseling</a>
+    <a class="cbtn" href="mailto:janseling@gmail.com"><span class="k">MAIL</span> janseling@gmail.com</a>
+    <span class="cbtn wx" title="微信号 MaxJane"><span class="k">WECHAT</span> MaxJane</span>
+  </div>
+  <p class="hint">▶ 微信添加请备注来意 · 邮箱同 GitHub 提交邮箱</p>
+  <footer class="pfoot">
+    <a href="#" data-doc>隐私政策</a> · <a href="#" data-doc>服务条款</a> · <a href="#" data-doc>关于</a>
+    <br><br>GITHUB · <a href="https://github.com/janseling" target="_blank" rel="noopener">janseling</a>
+    <br><br>© 2026 小柴 MAX · POWERED BY 8-BIT
+  </footer>
+</section>
+<!-- ============ C · 双栏门户 ============ -->
+<section class="variant" id="vc">
+  <div class="vnote"><b>双栏门户</b>（≥760px 双栏，移动端自动叠回单列）：左栏文章流 + 右栏项目/技能，信息密度最高，桌面端一屏内资讯与项目同见。<b>取舍：版面改动最大</b>。</div>
+  <nav class="nav"><a href="#vc-news">NEWS</a><a href="#vc-items">ITEMS</a><a href="#vc-skills">SKILLS</a><a href="#" data-doc>ABOUT</a></nav>
+  <div class="hero">
+    <div class="kicker">▚ PRESS START — 小柴 · Max ▚</div>
+    <h1>小柴 <span class="hi">MAX</span><br>BUILDS THINGS</h1>
+  </div>
+  <div class="vgrid">
+    <div class="col" id="vc-news">
+      <h3 class="colhead">▸ NEWS · 最新文章</h3>
+      <a class="news" href="/blog/posts/hello.html">
+        <div class="meta">2026-12-13 · 随笔</div>
+        <h4>关于本博客</h4>
+        <p>这个角落刚被 8-bit 引擎重建：去掉旧后端，改成静态文章页。</p>
+      </a>
+      <div class="ph">▸ 下一篇文章占位</div>
+      <div class="ph">▸ 下一篇文章占位</div>
+      <h3 class="colhead" id="vc-items">▸ ITEMS · 已上线</h3>
+      <a class="item" href="https://ainews.im-max.com/" target="_blank" rel="noopener" style="margin-bottom:14px">
+        <span class="lv">LV.05</span>
+        <h3>AI 情报日报 <span class="tag">5</span></h3>
+        <p>每日自动采集全球 AI 资讯。抓取→判读→发布，无人值守。</p>
+        <div class="hp"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="off"></span><span class="off"></span></div>
+        <div class="url">ainews.im-max.com</div>
+      </a>
+      <a class="item" href="https://knockin.work/" target="_blank" rel="noopener" style="margin-bottom:14px">
+        <span class="lv">LV.03</span>
+        <h3>Knockin <span class="tag">3</span></h3>
+        <p>AI 简历优化 + 模拟面试平台。30 秒出评分，按岗位改写。</p>
+        <div class="hp"><span></span><span></span><span></span><span></span><span></span><span></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>
+        <div class="url">knockin.work</div>
+      </a>
+      <a class="item" href="https://voxelize.im-max.com/" target="_blank" rel="noopener" style="margin-bottom:14px">
+        <span class="lv">LV.01</span>
+        <h3>缝合怪工坊 <span class="tag">1</span></h3>
+        <p>四个画板 · 一个缝合指数 · 一只体素怪物。</p>
+        <div class="hp"><span></span><span></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>
+        <div class="url">voxelize.im-max.com</div>
+      </a>
+      <a class="item" href="https://skill-attest.im-max.com/" target="_blank" rel="noopener">
+        <span class="lv">LV.02</span>
+        <h3>Skill Attest <span class="tag">2</span></h3>
+        <p>先看证据，再执行技能。AI Agent 技能取证路由 + 双回执证据层。</p>
+        <div class="hp"><span></span><span></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span></div>
+        <div class="url">skill-attest.im-max.com</div>
+      </a>
+    </div>
+    <div class="col" id="vc-skills">
+      <h3 class="colhead">▸ SKILLS · 经验条</h3>
+      <div class="xp"><div class="l"><span>TypeScript</span><span class="v">L9</span></div><div class="bar"><div class="fill" style="width:88%"></div></div></div>
+      <div class="xp"><div class="l"><span>Node.js</span><span class="v">L9</span></div><div class="bar"><div class="fill" style="width:86%"></div></div></div>
+      <div class="xp"><div class="l"><span>Next.js</span><span class="v">L7</span></div><div class="bar"><div class="fill" style="width:70%"></div></div></div>
+      <div class="xp"><div class="l"><span>Python</span><span class="v">L8</span></div><div class="bar"><div class="fill" style="width:80%"></div></div></div>
+      <div class="xp"><div class="l"><span>LLM / Ollama</span><span class="v">L7</span></div><div class="bar"><div class="fill" style="width:72%"></div></div></div>
+      <div class="xp"><div class="l"><span>Docker</span><span class="v">L6</span></div><div class="bar"><div class="fill" style="width:60%"></div></div></div>
+      <h3 class="colhead">▸ OPEN SOURCE · 开源</h3>
+      <a class="news" href="https://github.com/janseling/error-log-analyzer" target="_blank" rel="noopener">
+        <h4>错误日志分析 Skill</h4>
+        <p>AI 驱动的错误日志分析 Skill，解释报错根因并给修复建议。</p>
+      </a>
+      <a class="news" href="https://github.com/janseling/matchina" target="_blank" rel="noopener">
+        <h4>Matchina</h4>
+        <p>中国企业中英文名称对齐匹配库，图结构数据模型，离线可用。</p>
+      </a>
+    </div>
+  </div>
+  <div class="sec"><h2>▸ CONTACT · 1P 通道</h2><div class="rule"></div></div>
+  <div class="contact">
+    <a class="cbtn" href="https://github.com/janseling" target="_blank" rel="noopener"><span class="k">GITHUB</span> janseling</a>
+    <a class="cbtn" href="mailto:janseling@gmail.com"><span class="k">MAIL</span> janseling@gmail.com</a>
+    <span class="cbtn wx" title="微信号 MaxJane"><span class="k">WECHAT</span> MaxJane</span>
+  </div>
+  <p class="hint">▶ 微信添加请备注来意 · 邮箱同 GitHub 提交邮箱</p>
+  <footer class="pfoot">
+    <a href="#" data-doc>隐私政策</a> · <a href="#" data-doc>服务条款</a> · <a href="#" data-doc>关于</a>
+    <br><br>GITHUB · <a href="https://github.com/janseling" target="_blank" rel="noopener">janseling</a>
+    <br><br>© 2026 小柴 MAX · POWERED BY 8-BIT
+  </footer>
+</section>
+<!-- ============ D · 合规页模板 ============ -->
+<section class="variant" id="vd">
+  <div class="vnote"><b>合规页模板</b>（privacy.html 式样；terms / about 同模板换正文）：8-bit 暗色 + 像素边框文档卡 + 页头回主站导航。about 页另含联系块（复用主站 CONTACT）。<b>Q1 待拍板：是否写运营者真实个人信息</b>。</div>
+  <div class="bar"><a href="/">◀ MAX.SYS</a><span>PRIVACY.SYS</span></div>
+  <div class="doc">
+    <h3>隐私政策</h3>
+    <div class="meta">最后更新：2026-12-17 · 适用：im-max.com（含 /blog/）</div>
+    <h4>1 · 数据收集</h4>
+    <p>本站为纯静态个人主页：无表单、无登录、无后端，不收集亦不留存任何用户个人数据。</p>
+    <h4>2 · 第三方服务</h4>
+    <p>本站不加载第三方统计或追踪脚本（旧博客的 AdSense 代码已随 2026-12 博客重建移除）。站点托管于 GitHub Pages，网络层基础设施日志由 GitHub 依其自身隐私政策处理。</p>
+    <h4>3 · 联系</h4>
+    <p>隐私相关问题可通过「关于」页所列渠道联系（GitHub / 邮箱）。</p>
+  </div>
+  <div class="bar"><span>ABOUT.SYS</span></div>
+  <div class="doc">
+    <h3>关于</h3>
+    <div class="meta">ABOUT · 小柴 MAX</div>
+    <p>小柴 Max —— WEB 全栈工程师 &amp; AI Agent 构建者。上线项目：AI 情报日报 / Knockin / 缝合怪工坊 / Skill Attest。</p>
+    <div class="contact" style="justify-content:flex-start">
+      <a class="cbtn" href="https://github.com/janseling" target="_blank" rel="noopener"><span class="k">GITHUB</span> janseling</a>
+      <a class="cbtn" href="mailto:janseling@gmail.com"><span class="k">MAIL</span> janseling@gmail.com</a>
+      <span class="cbtn wx" title="微信号 MaxJane"><span class="k">WECHAT</span> MaxJane</span>
+    </div>
+  </div>
+  <div class="bar"><span>TERMS.SYS</span></div>
+  <div class="doc">
+    <h3>服务条款</h3>
+    <div class="meta">最后更新：2026-12-17 · 适用：im-max.com</div>
+    <p>1 · 本站内容（文章 / 项目介绍）按「现状」提供，仅作信息展示，不构成任何承诺。</p>
+    <p>2 · 外链指向的第三方站点（GitHub / 各项目站）内容由其各自运营方负责。</p>
+    <p>3 · 联系方式见「关于」页。</p>
+  </div>
+  <footer class="pfoot">
+    <a href="/" >◀ 返回正式站</a>
+    <br><br>© 2026 小柴 MAX · POWERED BY 8-BIT
+  </footer>
+</section>
+</div>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab'),vars=document.querySelectorAll('.variant');
+  function show(v){
+    tabs.forEach(function(t){t.classList.toggle('active',t.dataset.v===v)});
+    vars.forEach(function(s){s.classList.toggle('active',s.id===v)});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.dataset.v)})});
+  document.querySelectorAll('[data-doc]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();show('vd')});
+  });
+})();
+</script>
+</body>
+</html>
