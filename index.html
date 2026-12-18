@@ -130,6 +130,21 @@ footer{margin:96px 0 48px;padding:22px 4px;text-align:center;
 footer a{color:var(--ok);text-decoration:none}
 footer a:hover{color:var(--warn)}
 
+
+/* MX-008：页内锚点导航 + 资讯流（Variant B · ITEMS 在前 BLOG 在后） */
+.nav{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;font-family:var(--f-big);font-size:9px;letter-spacing:.08em;padding:13px 6px;background:#150a2e;box-shadow:0 -3px 0 0 var(--fg),0 3px 0 0 var(--fg),-3px 0 0 0 var(--fg),3px 0 0 0 var(--fg);margin:26px 0 0}
+.nav a{color:var(--ok);text-decoration:none;text-shadow:2px 2px 0 var(--ai)}
+.nav a:hover{color:var(--warn)}
+.news{display:block;text-decoration:none;color:inherit;background:#150a2e;padding:16px 18px 13px;margin-bottom:14px;box-shadow:0 -3px 0 0 var(--fg),0 3px 0 0 var(--fg),-3px 0 0 0 var(--fg),3px 0 0 0 var(--fg)}
+.news:hover{background:#1c0f3c}
+.news .meta{font-family:var(--f-big);font-size:9px;color:var(--ok);letter-spacing:.08em;margin-bottom:8px}
+.news h4{font-family:var(--f-big);font-size:clamp(10px,1.8vw,13px);line-height:1.8;margin-bottom:8px}
+.news p{font-size:21px;color:#cfc0f7}
+.news:hover h4{color:var(--warn)}
+.more{margin:4px 0 0;text-align:right;font-family:var(--f-crt);font-size:19px}
+.more a{color:var(--ok);text-decoration:none}
+.more a:hover{color:var(--warn)}
+
 @media(max-width:520px){
   body{font-size:18px}
   .hero{padding:72px 16px 56px}
@@ -158,6 +173,14 @@ footer a:hover{color:var(--warn)}
     <div class="crt" id="typer"></div>
     <a class="start" href="#projects">PRESS START</a>
   </section>
+
+  <nav class="nav" aria-label="页内导航">
+    <a href="#projects">ITEMS</a>
+    <a href="#blog">BLOG</a>
+    <a href="#oss">OSS</a>
+    <a href="#skills">SKILLS</a>
+    <a href="/about.html">ABOUT</a>
+  </nav>
 
   <div class="sec"><h2>▸ ITEMS · 已上线</h2></div>
   <div class="grid two" id="projects">
@@ -204,19 +227,13 @@ footer a:hover{color:var(--warn)}
     </a>
   </div>
 
-  <div class="sec"><h2>▸ BLOG · 文章</h2></div>
-  <div class="grid two" id="blog">
-    <a class="item" href="/blog/">
-      <span class="lv">LV.02</span>
-      <h3>小柴の部落格 <span class="tag">2</span></h3>
-      <p>工程笔记与随笔。静态生成的 8-bit 小屋，没有后端，只有文章。</p>
-      <div class="hp">
-        <span></span><span></span><span></span><span></span>
-        <span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span><span class="off"></span>
-      </div>
-      <div class="url">im-max.com/blog</div>
-    </a>
-  </div>
+  <div class="sec" id="blog"><h2>▸ BLOG · 最新文章</h2></div>
+  <a class="news" href="/blog/posts/hello.html">
+    <div class="meta">2026-12-13 · 随笔</div>
+    <h4>关于本博客</h4>
+    <p>这个角落刚被 8-bit 引擎重建：去掉旧后端，改成静态文章页。写下为什么重写、之后会写什么，以及这个像素风格是怎么炼成的。</p>
+  </a>
+  <p class="more"><a href="/blog/">全部文章 →</a></p>
 
   <div class="sec"><h2>▸ OPEN SOURCE · 开源</h2></div>
   <div class="grid two" id="oss">
@@ -232,7 +249,7 @@ footer a:hover{color:var(--warn)}
     </a>
   </div>
 
-  <div class="sec"><h2>▸ SKILLS · 经验条</h2></div>
+  <div class="sec" id="skills"><h2>▸ SKILLS · 经验条</h2></div>
   <div class="xp"><div class="l"><span>TypeScript</span><span class="v">L9</span></div><div class="bar"><div class="fill" style="width:88%"></div></div></div>
   <div class="xp"><div class="l"><span>Node.js</span><span class="v">L9</span></div><div class="bar"><div class="fill" style="width:86%"></div></div></div>
   <div class="xp"><div class="l"><span>Next.js</span><span class="v">L7</span></div><div class="bar"><div class="fill" style="width:70%"></div></div></div>
@@ -249,7 +266,8 @@ footer a:hover{color:var(--warn)}
   <p class="hint">▶ 微信添加请备注来意 · 邮箱同 GitHub 提交邮箱</p>
 
   <footer>
-    GITHUB · <a href="https://github.com/janseling" target="_blank" rel="noopener">janseling</a>
+    <a href="/privacy.html">隐私政策</a> · <a href="/terms.html">服务条款</a> · <a href="/about.html">关于</a>
+    <br><br>GITHUB · <a href="https://github.com/janseling" target="_blank" rel="noopener">janseling</a>
     <br><br>© 2026 小柴 MAX · POWERED BY 8-BIT
   </footer>
 </div>
